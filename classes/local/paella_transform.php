@@ -187,7 +187,8 @@ class paella_transform {
             $sourcetype = self::get_source_type_from_track($media);
             $content = explode('/', $media->flavor, 2)[0];
             // From Opencast 13, captions are shiffted to media, therefore we need to skip them here for streams.
-            if ($content == 'captions') {
+            // Chapters tracks are not playable video streams either, so skip them too.
+            if (in_array($content, ['captions', 'chapters'])) {
                 continue;
             }
             if (!array_key_exists($content, $streams)) {
